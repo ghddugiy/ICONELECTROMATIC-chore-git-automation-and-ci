@@ -283,11 +283,8 @@ export function renderContactPage() {
                 <div class="relay-form-row">
                   <div class="relay-field">
                     <label for="c-region">Target Office / Region *</label>
-                    <select id="c-region" name="region" required>
-                      <option value="" disabled selected>Select an Office...</option>
-                      <option value="india">India (Bengaluru HQ)</option>
-                      <option value="singapore">Singapore Liaison Office</option>
-                      <option value="usa">USA Liaison Office</option>
+                    <select id="c-region" name="region" required style="cursor: default; pointer-events: none; opacity: 0.9;" tabindex="-1" aria-readonly="true">
+                      <option value="india" selected>India (Bengaluru HQ)</option>
                     </select>
                   </div>
                   <div class="relay-field">
@@ -318,7 +315,7 @@ export function renderContactPage() {
                   <i class="fa-solid fa-paper-plane"></i> Send Message to Engineering Team
                 </button>
                 <!-- Honeypot: hidden from real users, filled by bots -->
-                <input class="turnstile-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <input class="turnstile-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:0;height:0;opacity:0;pointer-events:none;border:0;padding:0;margin:0;background:transparent;" />
                 <div id="inquiry-form-error" role="alert" aria-live="assertive" style="display:none;margin-top:var(--space-3);padding:10px 14px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);border-radius:var(--radius-md);color:#fca5a5;font-size:0.88rem;"></div>
               </form>
             </div>
@@ -430,7 +427,7 @@ export function renderContactPage() {
                   <i class="${careers.submitButtonIcon || 'fa-solid fa-briefcase'}"></i> ${careers.submitButtonText || 'Submit Engineering Application'}
                 </button>
                 <!-- Honeypot: hidden from real users, filled by bots -->
-                <input class="turnstile-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <input class="turnstile-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:0;height:0;opacity:0;pointer-events:none;border:0;padding:0;margin:0;background:transparent;" />
                 <div id="careers-form-error" role="alert" aria-live="assertive" style="display:none;margin-top:var(--space-3);padding:10px 14px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);border-radius:var(--radius-md);color:#fca5a5;font-size:0.88rem;"></div>
               </form>
             </div>
@@ -504,6 +501,8 @@ export function initContactPage() {
       if (status) status.textContent = 'Complete the security check before submitting.';
       return widget;
     }).catch(() => {
+      // Hide the widget container so it doesn't show as a blank white box
+      if (widgetContainer) widgetContainer.style.display = 'none';
       if (status) {
         status.textContent =
           'Security verification could not load. Refresh the page to try again; your submission has not been sent.';

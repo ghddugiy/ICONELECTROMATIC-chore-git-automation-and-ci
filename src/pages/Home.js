@@ -144,7 +144,9 @@ export function renderHomePage() {
       <div class="container" style="position:relative;z-index:3;width:100%;">
         <div class="hero-relay-content">
           <h1 class="hero-title-giant">
-            ${data.heroTitle || 'World-Class RF & Microwave Technologies Through <span class="accent-red" style="color: var(--logo-red);">Trusted Representation & Distribution.</span>'}
+            ${(data.heroTitle && data.heroTitle.includes('hero-line'))
+              ? data.heroTitle
+              : '<span class="hero-line">World-Class RF & Microwave</span><span class="hero-line">Technologies Through</span><span class="accent-red hero-line" style="color: var(--logo-red);">Trusted Representation & Distribution.</span>'}
           </h1>
 
           <p class="hero-description-clean">
@@ -161,7 +163,7 @@ export function renderHomePage() {
           </div>
 
           <!-- Integrated Stats -->
-          <div class="hero-inline-stats" style="margin-top: 60px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2); display: flex; justify-content: space-between; align-items: center; max-width: 760px; gap: 20px;">
+          <div class="hero-inline-stats" style="margin-top: 60px; padding-top: 30px; border-top: none; display: flex; justify-content: space-between; align-items: center; max-width: 760px; gap: 20px;">
             ${statsList.map(st => `
               <div class="hero-stat-item" style="flex-direction: column; align-items: flex-start; gap: 4px;">
                 <span class="hero-stat-number" style="color: var(--logo-red); font-size: ${st.value && st.value.length > 5 ? '1.35rem' : '1.8rem'}; line-height: 1.15; white-space: nowrap;">${st.value}</span>
@@ -215,10 +217,10 @@ export function renderHomePage() {
       <div class="container">
         <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:var(--space-10);flex-wrap:wrap;gap:var(--space-4);">
           <div>
-            <h2 class="section-tag-mono red-section-title" style="font-size: 2.75rem; font-weight: 800; letter-spacing: 0.05em; margin: 0; line-height: 1.2;">${data.insightsTitle || 'Insights'}</h2>
-            <h3 class="section-h2" style="font-size: 2rem; font-weight: 600; line-height: 1.3; margin-top: 8px; margin-bottom: 0;">${data.insightsSubtitle || 'Latest Blogs'}</h3>
-            <p class="section-lead">
-              ${data.insightsLead || 'Engineering articles, application notes, and microwave design breakthroughs from our technical team.'}
+            <h2 class="section-tag-mono red-section-title" style="font-size: 2.75rem; font-weight: 800; letter-spacing: 0.05em; margin: 0; line-height: 1.2;">${escapeHtml(data.insightsTitle || 'Insights')}</h2>
+            <h3 class="section-h2" style="font-size: 2rem; font-weight: 600; line-height: 1.3; margin-top: 8px; margin-bottom: 16px;">${escapeHtml(data.insightsSubtitle || 'Latest Blogs')}</h3>
+            <p class="section-lead" style="font-size: 1.25rem; max-width: 800px; margin: 0;">
+              ${escapeHtml(data.insightsLead || 'Engineering articles, application notes, and microwave design breakthroughs from our technical team.')}
             </p>
           </div>
           <div>
@@ -414,7 +416,7 @@ export function renderHomePage() {
                 <textarea id="h-message" rows="4" placeholder="Specify part numbers, frequency range, operational parameters, and delivery timeline..." required></textarea>
               </div>
 
-              <input class="turnstile-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <input class="turnstile-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:0;height:0;opacity:0;pointer-events:none;border:0;padding:0;margin:0;background:transparent;" />
               <div id="home-turnstile-widget" class="turnstile-widget" data-turnstile-action="contact_enquiry" role="group" aria-label="Security verification"></div>
               <p id="home-turnstile-status" class="turnstile-status" role="status" aria-live="polite"></p>
               <p id="home-contact-status" class="turnstile-status turnstile-error" role="alert" aria-live="assertive"></p>
