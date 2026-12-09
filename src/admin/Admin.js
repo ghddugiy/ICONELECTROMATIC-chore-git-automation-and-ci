@@ -6,7 +6,6 @@ import { ApiService } from '../data/ApiService.js';
 import { CatalogService } from '../data/CatalogService.js';
 import { handleUploadError } from './uploadError.js';
 import { renderAccountSecurityTab, bindAccountSecurityEvents } from './AccountSecurity.js';
-import { renderSeoPreviewCard } from './components/SeoPreviewCard.js';
 
 // ─── State ─────────────────────────────────────────────────────────────────
 let isAuthenticated = false;
@@ -47,7 +46,6 @@ const NAV = [
   { section: 'GLOBAL' },
   { id: 'header',       icon: 'fa-solid fa-bars',            label: 'Header & Nav' },
   { id: 'footer',       icon: 'fa-solid fa-shoe-prints',     label: 'Footer & Offices' },
-  { id: 'seo',          icon: 'fa-solid fa-magnifying-glass',label: 'SEO Settings' },
   { section: 'ACCOUNT' },
   { id: 'security',     icon: 'fa-solid fa-shield-halved',   label: 'Account Security' },
 ];
@@ -81,7 +79,7 @@ export function initAdminPage() {
       }
       const contentKeys = [
         'home', 'about', 'services', 'contact', 'header', 'footer',
-        'partners', 'blogs', 'projects', 'gallery', 'testimonials', 'seo'
+        'partners', 'blogs', 'projects', 'gallery', 'testimonials'
       ];
       if (contentKeys.includes(currentTab)) {
         await ContentService.loadAdminContent(currentTab);
@@ -365,7 +363,7 @@ function bindShell() {
 
       const contentKeys = [
         'home', 'about', 'services', 'contact', 'header', 'footer',
-        'partners', 'blogs', 'projects', 'gallery', 'testimonials', 'seo'
+        'partners', 'blogs', 'projects', 'gallery', 'testimonials'
       ];
 
       if (contentKeys.includes(targetTab)) {
@@ -742,7 +740,6 @@ function renderTabContent() {
     case 'contact':      return renderContactPageEditor();
     case 'header':       return renderHeaderPageEditor();
     case 'footer':       return renderFooterPageEditor();
-    case 'seo':          return renderSeoPageEditor();
     case 'products':     return renderProductsTab();
     case 'partners':     return renderPartnersTab();
     case 'blogs':        return renderBlogsTab();
@@ -853,7 +850,6 @@ function renderDashboard() {
             <tr><td><strong>Contact &amp; Offices</strong></td><td><i class="fa-solid fa-minus" style="color:#94a3b8;"></i> Text based</td><td>Offices (India, Singapore, USA) &amp; Requirement presets</td><td><span class="a-badge a-badge-green">Connected</span></td></tr>
             <tr><td><strong>Header &amp; Nav</strong></td><td><i class="fa-solid fa-check" style="color:var(--a-success);"></i> Brand Logo</td><td>Navigation labels, CTA button text &amp; destination</td><td><span class="a-badge a-badge-green">Connected</span></td></tr>
             <tr><td><strong>Footer</strong></td><td><i class="fa-solid fa-check" style="color:var(--a-success);"></i> Footer Logo</td><td>Tagline, 3 offices, socials, copyright bar</td><td><span class="a-badge a-badge-green">Connected</span></td></tr>
-            <tr><td><strong>SEO Settings</strong></td><td><i class="fa-solid fa-check" style="color:var(--a-success);"></i> OpenGraph image</td><td>Meta titles, descriptions, keywords, social tags</td><td><span class="a-badge a-badge-green">Connected</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -4186,14 +4182,6 @@ function bindProductsTabEvents() {
           <label class="a-label">Datasheet / Official Product URL</label>
           <input class="a-input" name="link" placeholder="https://..." />
         </div>
-        <div class="a-field span2" style="margin-top:12px;">
-          <label class="a-label">Custom SEO Meta Title (Optional)</label>
-          <input class="a-input" name="seoTitle" placeholder="Leave blank to use automatic: [Model] — [OEM] [Category] | ICON ELECTROMATIC" />
-        </div>
-        <div class="a-field span2" style="margin-top:12px;">
-          <label class="a-label">Custom SEO Meta Description (Optional)</label>
-          <textarea class="a-textarea" name="seoDescription" rows="2" placeholder="Leave blank to generate automatically from product description and applications"></textarea>
-        </div>
       `, (data) => {
         if (!cat.products) cat.products = [];
 
@@ -4207,8 +4195,6 @@ function bindProductsTabEvents() {
           applications: data.applications || '',
           link: data.link || '',
           visible: data.visible === 'true',
-          seoTitle: (data.seoTitle || '').trim(),
-          seoDescription: (data.seoDescription || '').trim(),
         };
 
         cat.products.push(newProd);
@@ -4271,14 +4257,6 @@ function bindProductsTabEvents() {
           <label class="a-label">Datasheet / Official Product URL</label>
           <input class="a-input" name="link" value="${prod.link || ''}" />
         </div>
-        <div class="a-field span2" style="margin-top:12px;">
-          <label class="a-label">Custom SEO Meta Title (Optional)</label>
-          <input class="a-input" name="seoTitle" value="${prod.seoTitle || prod.sourceData?.seo?.title || ''}" placeholder="Leave blank to use automatic: [Model] — [OEM] [Category] | ICON ELECTROMATIC" />
-        </div>
-        <div class="a-field span2" style="margin-top:12px;">
-          <label class="a-label">Custom SEO Meta Description (Optional)</label>
-          <textarea class="a-textarea" name="seoDescription" rows="2" placeholder="Leave blank to generate automatically from product description and applications">${prod.seoDescription || prod.sourceData?.seo?.description || ''}</textarea>
-        </div>
       `, (data) => {
         const newCatName = (data.category || cat.name).trim();
         const updatedProd = {
@@ -4291,8 +4269,6 @@ function bindProductsTabEvents() {
           applications: data.applications || '',
           link: data.link || '',
           visible: data.visible === 'true',
-          seoTitle: (data.seoTitle || '').trim(),
-          seoDescription: (data.seoDescription || '').trim(),
         };
 
         if (newCatName.toLowerCase() === cat.name.toLowerCase()) {
@@ -5815,40 +5791,6 @@ function renderFooterPageEditor() {
 
       <div style="display:flex; justify-content:flex-end; gap:10px;">
         <button type="submit" class="a-btn a-btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Footer Settings</button>
-      </div>
-    </form>
-  `;
-}
-
-// ─── SEO SETTINGS EDITOR ─────────────────────────────────────────────────────
-function renderSeoPageEditor() {
-  const s = ContentService.getData('seo') || {};
-
-  return `
-    <form id="a-page-form">
-      <div class="a-card">
-        <div class="a-card-header"><div><h3>Global SEO &amp; Meta Tags</h3><p>Search engine optimization tokens</p></div></div>
-        <div class="a-form-grid">
-          <div class="a-field span2"><label class="a-label">Site &lt;title&gt; Tag</label><input class="a-input" name="siteTitle" value="${s.siteTitle || ''}"></div>
-          <div class="a-field span2"><label class="a-label">Meta Description</label><textarea class="a-textarea" name="metaDescription">${s.metaDescription || ''}</textarea></div>
-          <div class="a-field span2"><label class="a-label">Meta Keywords (Comma separated)</label><input class="a-input" name="metaKeywords" value="${s.metaKeywords || ''}"></div>
-        </div>
-      </div>
-
-      <!-- Live Google SERP Simulation Preview -->
-      ${renderSeoPreviewCard({ meta_title: s.siteTitle, meta_description: s.metaDescription, canonical_url: 'https://iconelectromatic.com' })}
-
-      <div class="a-card">
-        <div class="a-card-header"><div><h3>Open Graph &amp; Social Share</h3><p>Preview cards when links are shared on LinkedIn, Twitter, etc.</p></div></div>
-        <div class="a-form-grid">
-          <div class="a-field"><label class="a-label">OG Title</label><input class="a-input" name="ogTitle" value="${s.ogTitle || ''}"></div>
-          <div class="a-field"><label class="a-label">OG Description</label><textarea class="a-textarea" name="ogDescription">${s.ogDescription || ''}</textarea></div>
-          ${renderImageUploadField('ogImage', 'OG Social Share Image', s.ogImage || '', 'Image preview shown in social posts')}
-        </div>
-      </div>
-
-      <div style="display:flex; justify-content:flex-end; gap:10px;">
-        <button type="submit" class="a-btn a-btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save SEO Settings</button>
       </div>
     </form>
   `;

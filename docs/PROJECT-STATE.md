@@ -1,6 +1,6 @@
 # PROJECT-STATE.md - Icon Electromatic website
 
-Last updated: 2026-11-24
+Last updated: 2026-12-09
 Rule: update this file at the end of every task. Never write passwords, keys or tokens here.
 
 ## Goal
@@ -10,7 +10,7 @@ an indexable page with unique content, and that is handed over with documentatio
 client-owned accounts and one year of maintenance.
 
 ## Current stage
-Phase 6 - Final handover corrections and verification. Production deployment
+Phase 6 - Final handover corrections and verification. Removed SEO editing controls from the Admin CMS (both the SEO Settings tab and per-product Add/Edit SEO fields) while preserving automatic public SEO (2026-12-09). Production deployment
 and recovery operations remain client-owned and have not started; frontend CSP
 enforcement remains deferred until the host and approved resource origins are
 confirmed and report-only checks are complete.
